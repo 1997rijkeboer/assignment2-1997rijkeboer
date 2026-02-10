@@ -14,9 +14,13 @@
 */
 void test_validate_my_username()
 {
-    /**
-     * TODO: Replace the line below with your code here as described above to verify your /conf/username.txt 
-     * config file and my_username() functions are setup properly
-     */
-    TEST_ASSERT_TRUE_MESSAGE(false,"AESD students, please fix me!");
+	const char *expected = my_username(); //my_username returns const char pointer
+	char *actual = malloc_username_from_conf_file(); // returns char pointer
+	
+	TEST_ASSERT_NOT_NULL_MESSAGE(actual, "Conf file is empty!"); // Check if empty
+
+	TEST_ASSERT_EQUAL_STRING_MESSAGE(expected, actual, "Conf file does not match username"); // Check if equal
+
+	
+	free(actual); // release malloc
 }
